@@ -30,19 +30,14 @@ const RESPONSES = {
       "We shop across lenders on the Powur platform and only present loan options in the 5.99–7.49% band where qualifying, so the panels — not the interest — are what you're paying for.",
   },
   lease_or_ppa: {
-    finding: "Lease / PPA forfeits the 30% federal tax credit and complicates future home sales.",
+    finding: "Homeowners who buy no longer get the federal tax credit. A lease or PPA may still pass through a federal credit from the installer.",
     response:
-      "Our default proposals are ownership-based (cash or loan) so you capture the ITC, keep SRECs where available, and avoid lender-consent issues at resale.",
+      "Awen Energy can walk through cash, loan, lease, and PPA options with you, including whether any remaining federal credit is reflected in the price. That installer credit ends for solar projects that start construction after July 4, 2026 and finish after 2027.",
   },
   missing_battery_nem_cliff: {
     finding: "Your state's export rates no longer pay retail — without storage, midday over-production is nearly wasted.",
     response:
       "We'll pair the array with a correctly-sized battery (Tesla Powerwall 3 or Enphase IQ Battery 10C) so self-consumption captures the full retail value of every kWh.",
-  },
-  missing_federal_itc: {
-    finding: "Quoted price doesn't make the 30% federal tax credit explicit.",
-    response:
-      "Our proposal itemizes the 30% federal Investment Tax Credit line-by-line, alongside any state/utility incentives, so the net number you sign is the net number you pay.",
   },
   missing_state_incentive: {
     finding: "A state or utility incentive you qualify for isn't reflected in the net price.",

@@ -13,8 +13,15 @@ const FINANCING_OPTIONS = [
 ];
 
 // Shared with step 4 so the incentive checklist reflects the user's state.
-export function availableIncentivesForState(stateCode) {
-  const base = [{ id: "federal_itc", name: "Federal 30% ITC" }];
+export function availableIncentivesForState(stateCode, financingType) {
+  const base = [];
+  const financing = (financingType || "").toLowerCase();
+  if (financing === "lease" || financing === "ppa") {
+    base.push({
+      id: "federal_itc",
+      name: "Federal tax credit reflected in price (lease/PPA only)",
+    });
+  }
   if (stateCode && STATES[stateCode]?.incentives) {
     for (const inc of STATES[stateCode].incentives) base.push({ id: inc.id, name: inc.name });
   }
@@ -42,8 +49,6 @@ export default function Step2Proposals({ proposals, setProposals, method, userSt
 
   const valid = () =>
     proposals.every((p) => parseFloat(p.systemSize) > 0 && parseFloat(p.totalPrice) > 0);
-
-  const incentiveOptions = availableIncentivesForState(userState);
 
   return (
     <div>
@@ -166,7 +171,7 @@ export default function Step2Proposals({ proposals, setProposals, method, userSt
               <label style={{ fontFamily: "'DM Sans'", fontSize: 12, fontWeight: 500, color: P.muted, display: "block", marginBottom: 6 }}>
                 Incentives reflected in price {userState ? `(${STATE_LABELS[userState]})` : "(set state on next step for more)"}
               </label>
-              {incentiveOptions.map((inc) => {
+              {availableIncentivesForState(userState, p.financingType).map((inc) => {
                 const checked = (p.incentivesIncluded || []).includes(inc.id);
                 return (
                   <label key={inc.id} style={{ display: "flex", alignItems: "flex-start", gap: 6, fontSize: 12, marginBottom: 4, cursor: "pointer", color: P.text, lineHeight: 1.4 }}>

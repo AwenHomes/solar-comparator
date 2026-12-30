@@ -6,8 +6,9 @@
 // coarse and used for directional analysis — always stated as "typical" in
 // the UI, never as precise quotes.
 
-export const FEDERAL_ITC_RATE = 0.30; // IRA schedule: 30% through 2032
-export const FEDERAL_ITC_EXPIRES = 2032;
+// Homeowner 25D credit ended for expenditures after Dec 31, 2025.
+export const FEDERAL_ITC_RATE = 0.30;
+export const FEDERAL_ITC_ENDS_AFTER_YEAR = 2025;
 
 // netMetering values:
 //   "full"    — 1:1 retail-rate export credit
@@ -154,12 +155,10 @@ export const STATE_LABELS = {
 
 export const STATE_CODES = Object.keys(STATE_LABELS).sort();
 
-// Current federal ITC rate (date-guarded for the post-2032 step-down).
+// Homeowner federal credit rate. Cash and loan purchases in 2026 and later get 0.
 export function federalITCRate(now = new Date()) {
   const y = now.getFullYear();
-  if (y <= FEDERAL_ITC_EXPIRES) return FEDERAL_ITC_RATE;
-  if (y === 2033) return 0.26;
-  if (y === 2034) return 0.22;
+  if (y <= FEDERAL_ITC_ENDS_AFTER_YEAR) return FEDERAL_ITC_RATE;
   return 0;
 }
 
