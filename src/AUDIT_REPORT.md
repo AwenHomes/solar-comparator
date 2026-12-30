@@ -1,5 +1,5 @@
 # Security Audit & Compliance Report
-## Solar Proposal Comparator — Awen Energy LLC
+## Solar Proposal Comparator — Awen Energy
 
 **Audit Date:** April 4, 2026
 **Auditor Role:** Head of Cybersecurity and Compliance
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-The Solar Proposal Comparator is a React single-page application that collects personal information (name, email, phone) and solar proposal data, processes it with AI analysis via Anthropic's Claude API, and stores it in a Supabase PostgreSQL database. The application is designed to generate leads for Awen Energy LLC's solar installation services.
+The Solar Proposal Comparator is a React single-page application that collects personal information (name, email, phone) and solar proposal data, processes it with AI analysis via Anthropic's Claude API, and stores it in a Supabase PostgreSQL database. The application is designed to generate leads for Awen Energy's solar installation services.
 
 **This audit identified 6 security vulnerabilities (2 critical, 2 high, 2 medium), 5 legal compliance gaps, and produced 23 actionable recommendations.** Critical issues included hardcoded database credentials and XSS vulnerabilities. All critical and high-severity items have been remediated in this implementation cycle.
 
@@ -120,7 +120,7 @@ The Solar Proposal Comparator is a React single-page application that collects p
 
 | Requirement | Previous State | Current State |
 |-------------|---------------|---------------|
-| Sender identification | Partial | **COMPLIANT** — "Awen Energy LLC" identified in consent text |
+| Sender identification | Partial | **COMPLIANT** — "Awen Energy" identified in consent text |
 | Unsubscribe mechanism | Missing | **COMPLIANT** — Unsubscribe instructions in email consent text and Privacy Policy |
 | Physical mailing address | Missing | **PARTIALLY COMPLIANT** — Company name referenced; physical address should be added when available |
 | Opt-out processing (10 business days) | N/A (no email system) | **DOCUMENTED** — Required when email service is implemented |
@@ -249,12 +249,12 @@ Each consent method (email, SMS, calls) is stored as a separate JSON record:
   "consent_text": [
     {
       "method": "email",
-      "text": "I consent to receive marketing emails from Awen Energy LLC...",
+      "text": "I consent to receive marketing emails from Awen Energy...",
       "granted_at": "2026-04-04T14:30:00.000Z"
     },
     {
       "method": "sms",
-      "text": "I consent to receive SMS text messages from Awen Energy LLC...",
+      "text": "I consent to receive SMS text messages from Awen Energy...",
       "granted_at": "2026-04-04T14:30:00.000Z"
     }
   ],
@@ -317,7 +317,7 @@ Each consent method (email, SMS, calls) is stored as a separate JSON record:
 
 ## 7. Legal Disclaimers
 
-This audit report provides technical and compliance guidance based on the auditor's understanding of applicable regulations (TCPA, CAN-SPAM, CCPA/CPRA) as of April 2026. **This report does not constitute legal advice.** Awen Energy LLC should have all legal language, privacy policies, and consent flows reviewed by qualified legal counsel specializing in consumer privacy and telecommunications law before deploying to production.
+This audit report provides technical and compliance guidance based on the auditor's understanding of applicable regulations (TCPA, CAN-SPAM, CCPA/CPRA) as of April 2026. **This report does not constitute legal advice.** Awen Energy should have all legal language, privacy policies, and consent flows reviewed by qualified legal counsel specializing in consumer privacy and telecommunications law before deploying to production.
 
 Key areas requiring legal review:
 - Privacy Policy completeness and accuracy

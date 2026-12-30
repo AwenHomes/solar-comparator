@@ -7,15 +7,7 @@ import { escapeHtml, validateEmail, validatePhone } from "../security";
 import { sortFindings } from "../calc/criticalAnalysis";
 import { directionalBullets } from "../calc/directionalPreview";
 import { STATES, STATE_LABELS } from "../data/states";
-
-const CONSENT_TEXT = {
-  email:
-    "I consent to receive marketing emails from Awen Energy LLC about my solar comparison, custom proposals, and energy savings tips. You can unsubscribe anytime via the link in each email or by contacting privacy@awenenergy.com.",
-  sms:
-    "I consent to receive SMS text messages from Awen Energy LLC at the phone number provided regarding my solar comparison and custom proposal. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.",
-  calls:
-    "I consent to receive telephone calls, including calls made using an automatic telephone dialing system or prerecorded voice, from Awen Energy LLC at the phone number provided regarding my solar comparison and custom proposal. Consent is not a condition of purchase.",
-};
+import { CONSENT_TEXT, CONSENT_VERSION } from "../consent";
 
 function buildComparisonRows(results, userInfo) {
   const rate = parseFloat(userInfo?.utilityRate) || STATES[userInfo?.state]?.avgUtilityRate || 0.16;
@@ -91,7 +83,7 @@ function DirectionalPreview({ findingsByProposal }) {
   return (
     <div style={{ marginTop: 18 }}>
       <h4 style={{ fontFamily: "'Fraunces',serif", fontWeight: 600, fontSize: 16, margin: "0 0 10px", color: P.accent }}>
-        Here's how Awen + Powur would address your audit
+        Here's how Awen Energy + Powur would address your audit
       </h4>
       <p style={{ fontSize: 12, color: P.muted, margin: "0 0 14px" }}>
         These are directional — your formal proposal (sizing, equipment, pricing, incentives, ROI) is built on the
@@ -105,7 +97,7 @@ function DirectionalPreview({ findingsByProposal }) {
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: P.text }}>Finding: {b.finding}</div>
                 <div style={{ fontSize: 13, color: P.muted, marginTop: 4, lineHeight: 1.55 }}>
-                  <b style={{ color: P.accent }}>Awen response:</b> {b.response}
+                  <b style={{ color: P.accent }}>Awen Energy response:</b> {b.response}
                 </div>
               </div>
             </div>
@@ -172,12 +164,17 @@ function LeadForm({ lead, setLead, consent, setConsent, errors, setErrors, submi
         {" "}and{" "}
         <span onClick={onShowTerms} style={{ color: P.accent, cursor: "pointer", textDecoration: "underline" }}>Terms of Service</span>.
         {" "}Your information is never sold.{" "}
-        For data requests: <a href="mailto:privacy@awenenergy.com" style={{ color: P.accent }}>privacy@awenenergy.com</a>. Awen Energy LLC.
+        For data requests: <a href="mailto:privacy@awenenergy.com" style={{ color: P.accent }}>privacy@awenenergy.com</a>. Awen Energy.
       </p>
 
-      {errors.form && <p style={{ color: P.danger, fontSize: 12, textAlign: "center", margin: "0 0 10px" }}>{errors.form}</p>}
+      {errors.form && (
+        <p style={{ color: P.danger, fontSize: 12, textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>
+          {errors.form}{" "}
+          <a href="mailto:info@awenenergy.com" style={{ color: P.accent }}>info@awenenergy.com</a>
+        </p>
+      )}
       <Btn v="warm" full onClick={onSubmit} disabled={!lead.name || !lead.email || submitting}>
-        {submitting ? "Sending..." : "Unlock the Awen preview + request my formal proposal"}
+        {submitting ? "Sending..." : "Unlock the Awen Energy preview + request my formal proposal"}
       </Btn>
     </>
   );
@@ -300,7 +297,7 @@ export default function Step4Analysis(props) {
       {/* AI narrative */}
       <Narrative aiText={aiText} aiLoading={aiLoading} />
 
-      {/* Gated Awen preview */}
+      {/* Gated Awen Energy preview */}
       <div
         style={{
           background: submitted ? P.goodPale : P.warmLight,
@@ -313,7 +310,7 @@ export default function Step4Analysis(props) {
         {!submitted ? (
           <>
             <h3 style={{ fontFamily: "'Fraunces',serif", fontWeight: 700, fontSize: 19, margin: "0 0 6px", color: P.warm }}>
-              Want to see how Awen + Powur would address these findings?
+              Want to see how Awen Energy + Powur would address these findings?
             </h3>
             <p style={{ fontSize: 13.5, color: P.text, lineHeight: 1.65, margin: "0 0 16px" }}>
               We'll build you a formal third proposal on the Powur platform —
@@ -411,4 +408,4 @@ export function validateLeadShape(lead, consent) {
   return errors;
 }
 
-export { CONSENT_TEXT };
+export { CONSENT_TEXT, CONSENT_VERSION };
