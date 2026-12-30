@@ -2,7 +2,7 @@
 // and the user's location/utility context. All numbers cited come from the
 // input payload; the function never invents values.
 
-import { NEM_CLIFF_STATES, STATES, federalITCRate } from "../data/states";
+import { NEM_CLIFF_STATES, STATES } from "../data/states";
 
 const FINDING_LABELS = {
   inflated_production: "Inflated production estimate",
@@ -12,7 +12,6 @@ const FINDING_LABELS = {
   high_apr: "High loan interest rate",
   lease_or_ppa: "Lease / PPA financing",
   missing_battery_nem_cliff: "No battery in reduced-net-metering state",
-  missing_federal_itc: "Federal ITC not applied",
   missing_state_incentive: "State incentive not applied",
   no_production_guarantee: "No written production guarantee",
   undersized_system: "System likely undersized vs usage",
@@ -128,7 +127,7 @@ export function auditProposal(proposal, userInfo, modeled) {
         "high",
         financing.toUpperCase(),
         "Ownership (cash or loan)",
-        "Leases/PPAs forfeit the 30% federal tax credit and complicate future home sales.",
+        "Homeowners who buy no longer get the federal tax credit. With a lease or PPA, the installer may still claim a federal credit and pass savings to you. Ask whether it's reflected in your price, and note that this credit ends for solar projects that start construction after July 4, 2026 and finish after 2027.",
       ),
     );
   }
@@ -147,22 +146,7 @@ export function auditProposal(proposal, userInfo, modeled) {
     );
   }
 
-  // 8. Federal ITC
-  const itcRate = federalITCRate();
-  const claimsITC = incentivesIncluded.includes("federal_itc") || financing === "lease" || financing === "ppa";
-  if (itcRate > 0 && !claimsITC && financing !== "lease" && financing !== "ppa") {
-    findings.push(
-      finding(
-        "missing_federal_itc",
-        "high",
-        "Quoted price does not reference ITC",
-        `${Math.round(itcRate * 100)}% federal tax credit available`,
-        "The federal Investment Tax Credit is worth thousands — confirm it's reflected in net pricing.",
-      ),
-    );
-  }
-
-  // 9. State incentive
+  // 8. State incentive
   if (stateCode && STATES[stateCode]?.incentives?.length) {
     for (const inc of STATES[stateCode].incentives) {
       if (!incentivesIncluded.includes(inc.id)) {
