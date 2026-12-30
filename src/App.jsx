@@ -16,8 +16,12 @@ import Step3YourInfo from "./steps/Step3YourInfo";
 import Step4Analysis, {
   buildReportHtml,
   CONSENT_TEXT,
+  CONSENT_VERSION,
   validateLeadShape,
 } from "./steps/Step4Analysis";
+
+const LEAD_SAVE_ERROR =
+  "We could not save your request. Please email info@awenenergy.com and we will follow up.";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY;
@@ -227,75 +231,122 @@ export default function App() {
       setLeadErrors({ form: "Too many submissions. Please wait a few minutes." });
       return;
     }
-    if (!SUPABASE_URL || !SUPABASE_KEY) {
-      setLeadErrors({ form: "Service configuration error. Please try again later." });
-      return;
-    }
     setSubmitting(true);
-    try {
-      const cm = [];
-      if (consent.email) cm.push("email");
-      if (consent.sms) cm.push("sms");
-      if (consent.calls) cm.push("calls");
-      const consentRecords = cm.map((m) => ({
-        method: m,
-        text: CONSENT_TEXT[m],
-        granted_at: new Date().toISOString(),
-      }));
+    setLeadErrors({});
+    const cm = [];
+    if (consent.email) cm.push("email");
+    if (consent.sms) cm.push("sms");
+    if (consent.calls) cm.push("calls");
+    const grantedAt = new Date().toISOString();
+    const consentRecords = cm.map((m) => ({
+      method: m,
+      text: CONSENT_TEXT[m],
+      version: CONSENT_VERSION,
+      granted_at: grantedAt,
+    }));
+    const proposalSummary = proposals.map((p) => ({
+      name: p.name,
+      systemSize: p.systemSize,
+      estimatedKwh: p.estimatedKwh,
+      batteryCapacity: p.batteryCapacity,
+      loanRate: p.loanRate,
+      totalPrice: p.totalPrice,
+      panelBrand: p.panelBrand,
+      inverterBrand: p.inverterBrand,
+      orientation: p.orientation,
+      tilt: p.tilt,
+      warrantyYears: p.warrantyYears,
+      financingType: p.financingType,
+      productionGuarantee: p.productionGuarantee,
+      incentivesIncluded: p.incentivesIncluded,
+    }));
 
-      await fetch(`${SUPABASE_URL}/rest/v1/solar_comparisons`, {
+    let dbOk = false;
+    if (SUPABASE_URL && SUPABASE_KEY) {
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/solar_comparisons`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            name: lead.name.trim(),
+            email: lead.email.trim().toLowerCase(),
+            phone: lead.phone ? sanitizePhone(lead.phone) : null,
+            proposals: proposalSummary,
+            user_info: {
+              state: userInfo.state,
+              zip: userInfo.zip,
+              utilityName: userInfo.utilityName,
+              utilityRate: userInfo.utilityRate,
+              monthlyBillDollars: userInfo.monthlyBillDollars,
+              netMetering: userInfo.netMetering,
+              weights: userInfo.weights,
+            },
+            findings: results?.map((r) => ({ name: r.name, findings: r.findings })) || [],
+            ai_analysis: aiText,
+            calculation_results: results?.map((r) => ({ name: r.name, metrics: r.m, modeled: r.modeled })),
+            input_method: method,
+            consent_methods: cm.join(",") || null,
+            consented_at: cm.length ? grantedAt : null,
+            consent_text: cm.length ? JSON.stringify(consentRecords) : null,
+            consent_url: window.location.href,
+            user_agent: navigator.userAgent,
+            source: "solar_comparator",
+          }),
+        });
+        if (resp.ok) {
+          dbOk = true;
+        } else {
+          const detail = await resp.text().catch(() => "");
+          console.error("Lead database save failed", resp.status, detail);
+        }
+      } catch (e) {
+        console.error("Lead database save failed", e);
+      }
+    } else {
+      console.error("Lead database save skipped: missing VITE_SUPABASE_URL or VITE_SUPABASE_KEY");
+    }
+
+    let emailOk = false;
+    try {
+      const notifyResp = await fetch("/api/lead-notify", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          Prefer: "return=minimal",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: lead.name.trim(),
           email: lead.email.trim().toLowerCase(),
           phone: lead.phone ? sanitizePhone(lead.phone) : null,
-          proposals: proposals.map((p) => ({
-            name: p.name,
-            systemSize: p.systemSize,
-            estimatedKwh: p.estimatedKwh,
-            batteryCapacity: p.batteryCapacity,
-            loanRate: p.loanRate,
-            totalPrice: p.totalPrice,
-            panelBrand: p.panelBrand,
-            inverterBrand: p.inverterBrand,
-            orientation: p.orientation,
-            tilt: p.tilt,
-            warrantyYears: p.warrantyYears,
-            financingType: p.financingType,
-            productionGuarantee: p.productionGuarantee,
-            incentivesIncluded: p.incentivesIncluded,
-          })),
-          user_info: {
+          pageUrl: window.location.href,
+          consentVersion: CONSENT_VERSION,
+          consent: { email: !!consent.email, sms: !!consent.sms, calls: !!consent.calls },
+          consentRecords,
+          proposals: proposalSummary,
+          userInfo: {
             state: userInfo.state,
             zip: userInfo.zip,
             utilityName: userInfo.utilityName,
-            utilityRate: userInfo.utilityRate,
-            monthlyBillDollars: userInfo.monthlyBillDollars,
-            netMetering: userInfo.netMetering,
-            weights: userInfo.weights,
           },
-          findings: results?.map((r) => ({ name: r.name, findings: r.findings })) || [],
-          ai_analysis: aiText,
-          calculation_results: results?.map((r) => ({ name: r.name, metrics: r.m, modeled: r.modeled })),
-          input_method: method,
-          consent_methods: cm.join(",") || null,
-          consented_at: cm.length ? new Date().toISOString() : null,
-          consent_text: cm.length ? JSON.stringify(consentRecords) : null,
-          consent_url: window.location.href,
-          user_agent: navigator.userAgent,
-          source: "solar_comparator",
+          inputMethod: method,
         }),
       });
-      setSubmitted(true);
+      if (notifyResp.ok) {
+        emailOk = true;
+      } else {
+        const detail = await notifyResp.text().catch(() => "");
+        console.error("Lead notification failed", notifyResp.status, detail);
+      }
     } catch (e) {
-      console.error(e);
-      setLeadErrors({ form: "Submission failed. Please try again." });
+      console.error("Lead notification failed", e);
+    }
+
+    if (dbOk || emailOk) {
+      setSubmitted(true);
+    } else {
+      setLeadErrors({ form: LEAD_SAVE_ERROR });
     }
     setSubmitting(false);
   };
@@ -312,7 +363,7 @@ export default function App() {
           Solar Proposal Comparator
         </h1>
         <p style={{ fontFamily: "'DM Sans'", fontSize: "clamp(13px,3vw,15px)", color: "rgba(255,255,255,0.85)", margin: "8px auto 0", maxWidth: 460 }}>
-          Upload your quotes. Get a deterministic audit, an honest take, and a directional Awen preview — no hype.
+          Upload your quotes. Get a deterministic audit, an honest take, and a directional Awen Energy preview — no hype.
         </p>
       </div>
 

@@ -21,7 +21,7 @@ export default function PrivacyPolicy({ onClose, palette: P }) {
 
         <h1 style={{ fontFamily: "'Fraunces', serif", fontWeight: 700, fontSize: 24, color: P.accent, margin: "0 0 4px" }}>Privacy Policy</h1>
         <p style={{ ...p, fontSize: 12, color: "#9CA3AF" }}>Last Updated: April 4, 2026</p>
-        <p style={p}>Awen Energy LLC ("we," "us," or "our") operates the Solar Proposal Comparator tool. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services.</p>
+        <p style={p}>Awen Energy ("we," "us," or "our") operates the Solar Proposal Comparator tool. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services.</p>
 
         <h2 style={h2}>1. Information We Collect</h2>
         <h3 style={h3}>Personal Information You Provide</h3>
@@ -100,7 +100,7 @@ export default function PrivacyPolicy({ onClose, palette: P }) {
         <h2 style={h2}>12. Contact Us</h2>
         <p style={p}>For privacy-related inquiries, data requests, or complaints:</p>
         <p style={p}>
-          <strong>Awen Energy LLC</strong><br />
+          <strong>Awen Energy</strong><br />
           Email: <a href="mailto:privacy@awenenergy.com" style={{ color: P.accent }}>privacy@awenenergy.com</a><br />
           Subject Line: "Privacy Request — Solar Comparator"
         </p>

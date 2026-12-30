@@ -20,7 +20,7 @@ export default function TermsOfService({ onClose, palette: P }) {
 
         <h1 style={{ fontFamily: "'Fraunces', serif", fontWeight: 700, fontSize: 24, color: P.accent, margin: "0 0 4px" }}>Terms of Service</h1>
         <p style={{ ...p, fontSize: 12, color: "#9CA3AF" }}>Last Updated: April 4, 2026</p>
-        <p style={p}>These Terms of Service ("Terms") govern your use of the Solar Proposal Comparator tool ("Service") operated by Awen Energy LLC ("we," "us," or "our"). By using the Service, you agree to be bound by these Terms.</p>
+        <p style={p}>These Terms of Service ("Terms") govern your use of the Solar Proposal Comparator tool ("Service") operated by Awen Energy ("we," "us," or "our"). By using the Service, you agree to be bound by these Terms.</p>
 
         <h2 style={h2}>1. Service Description</h2>
         <p style={p}>The Solar Proposal Comparator is a free tool that allows homeowners to compare solar energy proposals side-by-side. The Service includes:</p>
@@ -28,7 +28,7 @@ export default function TermsOfService({ onClose, palette: P }) {
           <li>Manual entry or PDF upload of solar proposal details</li>
           <li>Automated calculations comparing cost, savings, and system metrics</li>
           <li>AI-powered analysis and recommendations</li>
-          <li>Option to request a custom proposal from Awen Energy LLC</li>
+          <li>Option to request a custom proposal from Awen Energy</li>
         </ul>
 
         <h2 style={h2}>2. Disclaimer of Warranties</h2>
@@ -54,10 +54,10 @@ export default function TermsOfService({ onClose, palette: P }) {
         <p style={p}>If you choose to submit personal information (name, email, phone), your data will be handled in accordance with our <strong>Privacy Policy</strong>. Communication consent is separate from use of the comparison tool — you are not required to consent to communications to use the free comparison features.</p>
 
         <h2 style={h2}>5. Intellectual Property</h2>
-        <p style={p}>The Service, including its design, code, and content, is owned by Awen Energy LLC. You may download and share your personal comparison reports for non-commercial use. You may not reproduce, distribute, or create derivative works from the Service itself.</p>
+        <p style={p}>The Service, including its design, code, and content, is owned by Awen Energy. You may download and share your personal comparison reports for non-commercial use. You may not reproduce, distribute, or create derivative works from the Service itself.</p>
 
         <h2 style={h2}>6. Limitation of Liability</h2>
-        <p style={p}>To the maximum extent permitted by applicable law, Awen Energy LLC shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:</p>
+        <p style={p}>To the maximum extent permitted by applicable law, Awen Energy shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:</p>
         <ul style={{ paddingLeft: 20, ...p }}>
           <li>Your use or inability to use the Service</li>
           <li>Any errors, inaccuracies, or omissions in calculations or AI analysis</li>
@@ -67,7 +67,7 @@ export default function TermsOfService({ onClose, palette: P }) {
         <p style={p}>Our total liability for any claims arising from the Service shall not exceed $100 USD.</p>
 
         <h2 style={h2}>7. Indemnification</h2>
-        <p style={p}>You agree to indemnify and hold harmless Awen Energy LLC and its officers, directors, employees, and agents from any claims, damages, or expenses arising from your use of the Service or violation of these Terms.</p>
+        <p style={p}>You agree to indemnify and hold harmless Awen Energy and its officers, directors, employees, and agents from any claims, damages, or expenses arising from your use of the Service or violation of these Terms.</p>
 
         <h2 style={h2}>8. Modifications</h2>
         <p style={p}>We reserve the right to modify these Terms at any time. Continued use of the Service after changes constitutes acceptance of the modified Terms. Material changes will be indicated by updating the "Last Updated" date.</p>
@@ -83,7 +83,7 @@ export default function TermsOfService({ onClose, palette: P }) {
 
         <h2 style={h2}>12. Contact</h2>
         <p style={p}>
-          <strong>Awen Energy LLC</strong><br />
+          <strong>Awen Energy</strong><br />
           Email: <a href="mailto:privacy@awenenergy.com" style={{ color: P.accent }}>privacy@awenenergy.com</a>
         </p>
 

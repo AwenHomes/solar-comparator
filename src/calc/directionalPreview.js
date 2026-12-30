@@ -1,6 +1,6 @@
 // Map the deterministic findings into the directional language we show on
 // Step 4 AFTER the user has submitted contact info. By design this does
-// NOT produce numeric claims about Awen's proposal — the formal numbers
+// NOT produce numeric claims about Awen Energy's proposal — the formal numbers
 // come from the Powur build we send later.
 
 const RESPONSES = {
@@ -12,7 +12,7 @@ const RESPONSES = {
   weak_warranty: {
     finding: "Warranty is shorter than the panels' useful life.",
     response:
-      "Our standard tier ships with a 25-year panel product warranty, 25-year performance warranty, and 25-year Awen workmanship warranty — all from a single point of accountability.",
+      "Our standard tier ships with a 25-year panel product warranty, 25-year performance warranty, and 25-year Awen Energy workmanship warranty — all from a single point of accountability.",
   },
   suboptimal_orientation: {
     finding: "Panels face a direction that sacrifices annual production.",
@@ -52,7 +52,7 @@ const RESPONSES = {
   no_production_guarantee: {
     finding: "No written production guarantee was cited.",
     response:
-      "Every Awen proposal ships with a 90% 10-year production guarantee — if the array under-produces, we cut a check.",
+      "Every Awen Energy proposal ships with a 90% 10-year production guarantee — if the array under-produces, we cut a check.",
   },
   undersized_system: {
     finding: "System as quoted leaves a meaningful utility bill in place.",
@@ -85,7 +85,7 @@ export function directionalBullets(findingsByProposal) {
       from: null,
       finding: "Your submitted proposals look solid on the fundamentals.",
       response:
-        "We'd still build you a clean, no-pressure Awen proposal on the Powur platform so you have a true apples-to-apples ownership comparison.",
+        "We'd still build you a clean, no-pressure Awen Energy proposal on the Powur platform so you have a true apples-to-apples ownership comparison.",
       severity: "low",
     });
   }
